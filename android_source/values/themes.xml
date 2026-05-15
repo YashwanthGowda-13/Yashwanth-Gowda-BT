@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.NammaMela" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/theatre_red</item>
+        <item name="colorPrimaryVariant">#5E0000</item>
+        <item name="colorOnPrimary">@color/theatre_gold</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/theatre_gold</item>
+        <item name="colorSecondaryVariant">#B8860B</item>
+        <item name="colorOnSecondary">@color/theatre_black</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/theatre_black</item>
+        <!-- Customize your theme here. -->
+    </style>
+
+    <style name="Theme.NammaMela.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">true</item>
+    </style>
+</resources>

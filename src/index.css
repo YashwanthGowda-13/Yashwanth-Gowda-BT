@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-theatre-red: #8B0000;
+  --color-theatre-gold: #FFD700;
+  --color-theatre-black: #0A0A0A;
+  --color-theatre-paper: #FDF5E6;
+}
+
+body {
+  @apply bg-theatre-black text-theatre-paper antialiased;
+  font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+}
+
+.theatre-gradient {
+  background: linear-gradient(135deg, #440000 0%, #8B0000 100%);
+}
+
+.gold-text {
+  @apply text-theatre-gold;
+  font-family: var(--font-serif);
+}
+
+.card-theatre {
+  @apply bg-white/5 backdrop-blur-sm border border-theatre-gold/20 rounded-xl overflow-hidden;
+}
+
+.btn-primary {
+  @apply bg-theatre-red hover:bg-red-800 text-theatre-gold font-bold py-3 px-6 rounded-lg transition-all border border-theatre-gold/30 shadow-lg active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-transparent hover:bg-white/10 text-theatre-gold font-semibold py-3 px-6 rounded-lg transition-all border border-theatre-gold/50 active:scale-95;
+}

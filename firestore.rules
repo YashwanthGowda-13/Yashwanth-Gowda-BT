@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Primitive Definitions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'yashu.13.g@gmail.com' && request.auth.token.email_verified == true
+      );
+    }
+
+    // Phase 4: Validation Blueprints
+    function isValidSeat(data) {
+      return data.keys().hasAll(['row', 'number', 'status', 'updatedAt'])
+        && data.keys().size() >= 4 && data.keys().size() <= 5
+        && data.row is string && data.row.size() <= 2
+        && data.number is int
+        && data.status in ['available', 'booked']
+        && (data.keys().hasAny(['bookedBy']) ? (data.bookedBy is string && data.bookedBy.size() <= 128) : true);
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasAll(['userId', 'userName', 'text', 'createdAt'])
+        && data.keys().size() >= 4 && data.keys().size() <= 5
+        && data.userId == request.auth.uid
+        && data.userName is string && data.userName.size() <= 50
+        && data.text is string && data.text.size() <= 500
+        && data.createdAt == request.time
+        && (data.keys().hasAny(['reply']) ? (data.reply is string && data.reply.size() <= 500) : true);
+    }
+
+    // Seat Rules
+    match /seats/{seatId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidSeat(incoming()) && incoming().status == 'available';
+      allow update: if (isSignedIn() && isValidSeat(incoming()) && (
+        // Action: User books an available seat
+        (existing().status == 'available' && incoming().status == 'booked' 
+          && incoming().bookedBy == request.auth.uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'bookedBy', 'updatedAt']))
+        || 
+        // Action: Admin manages seats
+        isAdmin()
+      ));
+    }
+
+    // Comment Rules
+    match /comments/{commentId} {
+      allow list: if true; // Public can see the fan wall
+      allow get: if true;
+      allow create: if isSignedIn() && isValidId(commentId) && isValidComment(incoming());
+      allow update: if isAdmin(); // Only admins can reply or moderate
+      allow delete: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+    }
+
+    // Play Rules
+    match /plays/{playId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Test for connection
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}

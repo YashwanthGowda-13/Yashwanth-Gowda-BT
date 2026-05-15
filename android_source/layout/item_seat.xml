@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/seatContainer"
+    android:layout_width="60dp"
+    android:layout_height="60dp"
+    android:layout_margin="8dp"
+    android:background="@drawable/bg_seat_available"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/imgSeat"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_armchair"
+        android:tint="#80FFD700" />
+
+    <TextView
+        android:id="@+id/tvSeatName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="A1"
+        android:textColor="#80FFD700"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

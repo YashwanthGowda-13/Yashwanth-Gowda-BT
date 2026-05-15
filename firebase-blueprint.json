@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Seat": {
+      "title": "Seat",
+      "description": "Represents a seat in the theatre.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "row": { "type": "string" },
+        "number": { "type": "integer" },
+        "status": { "type": "string", "enum": ["available", "booked"] },
+        "bookedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["row", "number", "status", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment left by a user on the fan wall.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "text": { "type": "string" },
+        "reply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "text", "createdAt"]
+    },
+    "Play": {
+      "title": "Play",
+      "description": "Represents a drama play or performance.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "duration": { "type": "string" },
+        "description": { "type": "string" },
+        "poster": { "type": "string" },
+        "castIntro": { "type": "string" }
+      },
+      "required": ["name", "category", "duration", "poster"]
+    }
+  },
+  "firestore": {
+    "/seats/{seatId}": {
+      "schema": "Seat",
+      "description": "Collection of theatrical seats."
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Collection of user comments and fan reviews."
+    },
+    "/plays/{playId}": {
+      "schema": "Play",
+      "description": "Collection of drama plays available for booking."
+    }
+  }
+}
